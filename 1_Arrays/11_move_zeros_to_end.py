@@ -2,7 +2,7 @@
 
 '''
 Pseudocode: (brute)
-FUNCTION move_zeroes(arr):
+FUNCTION move_zeroes_brute(arr):
     SET new_arr to empty array
 
     FOR EACH value IN arr:
@@ -20,29 +20,31 @@ FUNCTION move_zeroes(arr):
     RETURN arr
 '''
 
-def move_zeroes(numbers):
-    new_arr = []
+from typing import List
 
-    for value in numbers:
+def move_zeroes_brute(arr: List[int]) -> List[int]:
+    new_arr: List[int] = []
+
+    for value in arr:
         if value != 0:
             new_arr.append(value) 
 
-    zero_count = len(numbers) - len(new_arr)  
+    zero_count: int = len(arr) - len(new_arr)  
 
     for _ in range(zero_count):             
         new_arr.append(0)
 
-    for i in range(len(numbers)):
-        numbers[i] = new_arr[i]   
+    for i in range(len(arr)):
+        arr[i] = new_arr[i]   
 
-    return numbers          
+    return arr          
 
-print(move_zeroes([0, 1, 0, 3, 12]))
-print(move_zeroes([4, -6, 0, 1, 5]))
-print(move_zeroes([0, 1, 0]))
-print(move_zeroes([0, 0, 0]))
-print(move_zeroes([1, 0, -1]))
-print(move_zeroes([]))
+print(move_zeroes_brute([0, 1, 0, 3, 12]))
+print(move_zeroes_brute([4, -6, 0, 1, 5]))
+print(move_zeroes_brute([0, 1, 0]))
+print(move_zeroes_brute([0, 0, 0]))
+print(move_zeroes_brute([1, 0, -1]))
+print(move_zeroes_brute([]))
 
 # Time: O(n), because 
 # The 1st loop traverse the entire array to append non-zero elements ~ take n operations
@@ -52,9 +54,10 @@ print(move_zeroes([]))
 
 # Space: O(n), because we're using an array to store the elements
 
+
 '''
 Pseudocode: (better)
-FUNCTION move_zeroes_v2(arr):
+FUNCTION move_zeroes_better(arr):
     SET pos to 0
 
     FOR i from 0 to (size of arr - 1):
@@ -68,32 +71,33 @@ FUNCTION move_zeroes_v2(arr):
     RETURN arr
 '''
 
-def move_zeroes_v2(numbers):
-    pos = 0
+def move_zeroes_better(arr: List[int]) -> List[int]:
+    pos: int = 0
 
-    for i in range(0, len(numbers)):
-        if numbers[i] != 0:
-            numbers[pos] = numbers[i]
+    for i in range(0, len(arr)):
+        if arr[i] != 0:
+            arr[pos] = arr[i]
             pos += 1
 
-    for i in range(pos, len(numbers)):
-        numbers[i] = 0
+    for i in range(pos, len(arr)):
+        arr[i] = 0
 
-    return numbers
+    return arr
     
-print(move_zeroes_v2([0, 1, 0, 3, 12]))
-print(move_zeroes_v2([4, -6, 0, 1, 5]))
-print(move_zeroes_v2([0, 1, 0]))
-print(move_zeroes_v2([0, 0, 0]))
-print(move_zeroes_v2([1, 0, -1]))
-print(move_zeroes_v2([]))
+print(move_zeroes_better([0, 1, 0, 3, 12]))
+print(move_zeroes_better([4, -6, 0, 1, 5]))
+print(move_zeroes_better([0, 1, 0]))
+print(move_zeroes_better([0, 0, 0]))
+print(move_zeroes_better([1, 0, -1]))
+print(move_zeroes_better([]))
 
 # Time: O(n), because the 1st traversal places non-zero values and 2nd traversal fills the remaining positions with 0's
 # Space: O(1), because the array is modified in-place using pos variable, no extra array is used here
 
+
 '''
 Pseudocode: (optimal)
-FUNCTION move_zeroes_v3(arr):
+FUNCTION move_zeroes_optimal(arr):
     SET pos to 0
 
     FOR i from 0 to (size of arr - 1):
@@ -104,22 +108,22 @@ FUNCTION move_zeroes_v3(arr):
     RETURN arr 
 '''
 
-def move_zeroes_v3(numbers):
+def move_zeroes_optimal(arr: List[int]) -> List[int]:
     pos = 0
 
-    for i in range(len(numbers)):
-        if numbers[i] != 0:
-            numbers[i], numbers[pos] = numbers[pos], numbers[i]
+    for i in range(len(arr)):
+        if arr[i] != 0:
+            arr[i], arr[pos] = arr[pos], arr[i]
             pos += 1
 
-    return numbers
+    return arr
 
-print(move_zeroes_v3([0, 1, 0, 3, 12]))
-print(move_zeroes_v3([4, -6, 0, 1, 5]))
-print(move_zeroes_v3([0, 1, 0]))
-print(move_zeroes_v3([0, 0, 0]))
-print(move_zeroes_v3([1, 0, -1]))
-print(move_zeroes_v3([]))
+print(move_zeroes_optimal([0, 1, 0, 3, 12]))
+print(move_zeroes_optimal([4, -6, 0, 1, 5]))
+print(move_zeroes_optimal([0, 1, 0]))
+print(move_zeroes_optimal([0, 0, 0]))
+print(move_zeroes_optimal([1, 0, -1]))
+print(move_zeroes_optimal([]))
 
 # Time: O(n), because the loop traverse every element only once
 # Space: O(1), only using 2 variable as two-pointer (pos, i)

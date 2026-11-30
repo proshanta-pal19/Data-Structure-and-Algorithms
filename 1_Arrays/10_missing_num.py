@@ -2,7 +2,7 @@
 
 '''
 Pseudocode: (brute)
-FUNCTION missing_num(arr):
+FUNCTION missing_num_brute(arr):
     FOR i from 0 to size of arr:
         SET found to False
         FOR value from 0 to (size of arr - 1):
@@ -14,11 +14,13 @@ FUNCTION missing_num(arr):
     RETURN -1
 '''
 
-def missing_num(numbers):
-    for i in range(0, len(numbers)+1):
-        found = False
+from typing import List
 
-        for value in numbers:
+def missing_num_brute(arr: List[int]) -> int:
+    for i in range(0, len(arr)+1):
+        found: bool = False
+
+        for value in arr:
             if value == i:
                 found = True
                 break
@@ -27,18 +29,19 @@ def missing_num(numbers):
             return i
     return -1
 
-print(missing_num([3, 2, 0, 4]))
-print(missing_num([3, 2, 4, 1]))
-print(missing_num([0, 1]))
-print(missing_num([0]))
-print(missing_num([]))
+print(missing_num_brute([3, 2, 0, 4]))
+print(missing_num_brute([3, 2, 4, 1]))
+print(missing_num_brute([0, 1]))
+print(missing_num_brute([0]))
+print(missing_num_brute([]))
 
 # Time: O(n*n), because the outer loop runs for n elements from 0 and for each check the inner loop may runs all n array elements
 # Space: O(1), only using 1 variable except loop variables (found)
 
+
 '''
 Pseudocode: (better)
-FUNCTION missing_num_v2(arr):
+FUNCTION missing_num_better(arr):
     SORT the arr in-place in ASC order
     FOR i from 0 to (size of arr - 1):
         IF arr[i] != i:
@@ -46,27 +49,28 @@ FUNCTION missing_num_v2(arr):
     RETURN size of arr
 '''
 
-def missing_num_v2(numbers):
-    numbers.sort()
+def missing_num_better(arr: List[int]) -> int:
+    arr.sort()
 
-    for i in range(0, len(numbers)):
-        if numbers[i] != i:
+    for i in range(0, len(arr)):
+        if arr[i] != i:
             return i
 
-    return len(numbers)
+    return len(arr)
 
-print(missing_num_v2([3, 2, 0, 4]))
-print(missing_num_v2([3, 2, 4, 1]))
-print(missing_num_v2([0, 1]))
-print(missing_num_v2([0]))
-print(missing_num_v2([]))
+print(missing_num_better([3, 2, 0, 4]))
+print(missing_num_better([3, 2, 4, 1]))
+print(missing_num_better([0, 1]))
+print(missing_num_better([0]))
+print(missing_num_better([]))
 
 # Time: O(nlogn), sorting the array requires n*logn operations, while iterating all array elements require n operations. So O(nlogn) + O(n) ~ O(nlogn)
 # Space: O(1), because no extra space is used
 
+
 '''
 Pseudocode: (optimal)
-FUNCTION missing_num_v3(arr):
+FUNCTION missing_num_optimal(arr):
     SET n to size of arr
     SET expected_sum to (n * (n+1)) / 2 
     SET actual_sum to 0
@@ -77,21 +81,21 @@ FUNCTION missing_num_v3(arr):
     RETURN expected_sum -actual_sum 
 '''
 
-def missing_num_v3(numbers):
-    n = len(numbers)
-    expected_sum = n * (n + 1) // 2
-    actual_sum = 0
+def missing_num_optimal(arr: List[int]) -> int:
+    n = len(arr)
+    expected_sum: int = n * (n + 1) // 2
+    actual_sum: int = 0
 
-    for value in numbers:
+    for value in arr:
         actual_sum += value
 
     return expected_sum - actual_sum
 
-print(missing_num_v3([3, 2, 0, 4]))
-print(missing_num_v3([3, 2, 4, 1]))
-print(missing_num_v3([0, 1]))
-print(missing_num_v3([0]))
-print(missing_num_v3([]))
+print(missing_num_optimal([3, 2, 0, 4]))
+print(missing_num_optimal([3, 2, 4, 1]))
+print(missing_num_optimal([0, 1]))
+print(missing_num_optimal([0]))
+print(missing_num_optimal([]))
 
 # Time: O(n), because the loop add all the elements of the array
 # Space: O(1), only using 3 variables except loop variable (n, expected_sum, actual_sum)

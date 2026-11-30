@@ -13,9 +13,11 @@ FUNCTION reverse_arr(arr):
     RETURN arr
 '''
 
-def reverse_arr(arr):
-    left = 0
-    right = len(arr) - 1
+from typing import List
+
+def reverse_arr(arr: List[int]) -> List[int]:
+    left: int = 0
+    right: int = len(arr) - 1
 
     while (left < right):
         arr[left], arr[right] = arr[right], arr[left]

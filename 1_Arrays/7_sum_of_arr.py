@@ -10,8 +10,10 @@ FUNCTION sum_of_arr(arr):
     RETURN total
 '''
 
-def sum_of_arr(arr):
-    total = 0
+from typing import List
+
+def sum_of_arr(arr: List[int]) -> int:
+    total: int = 0
 
     for i in range(0, len(arr)):
         total += arr[i]
